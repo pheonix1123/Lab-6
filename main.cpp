@@ -126,3 +126,75 @@ void task1()
 Виконати циклічний зсув масиву вліво на K позицій.
 */
 void task2()
+{
+    int n, k;
+    double a[MAX];
+
+    cout << "Array86" << endl;
+    if (!input_size(n))
+    {
+        return;
+    }
+    if (!input_array(a, n))
+    {
+        return;
+    }
+
+    cout << "Введіть K: ";
+    cin >> k;
+    if (cin.fail() || k < 1 || k > 4 || k >= n)
+    {
+        cout << "Помилка введення!" << endl;
+        return;
+    }
+
+    cout << "Початковий масив: ";
+    output_array(a, n);
+
+    shift_left(a, n, k);
+
+    cout << "Змінений масив: ";
+    output_array(a, n);
+}
+
+int main()
+{
+    int menu;
+
+    do
+    {
+        cout << "1 - Array24" << endl;
+        cout << "2 - Array86" << endl;
+        cout << "-1 - Вихід" << endl;
+        cout << "Оберіть завдання: ";
+        cin >> menu;
+
+        if (cin.fail())
+        {
+            cout << "Помилка введення!" << endl;
+            return 0;
+        }
+
+        switch (menu)
+        {
+            case 1:
+                task1();
+                break;
+
+            case 2:
+                task2();
+                break;
+
+            case -1:
+                cout << "Вихід" << endl;
+                break;
+
+            default:
+                cout << "Невірний номер завдання!" << endl;
+                break;
+        }
+    }
+    while (menu != -1);
+
+    return 0;
+}
